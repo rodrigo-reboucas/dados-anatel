@@ -2,6 +2,8 @@
 
 Do 2G para o 3G, e do 3G para o 4G: análise da telefonia móvel com dados públicos da Anatel, de fev/2009 a jul/2021.
 
+**A pergunta:** como o Brasil migrou do 2G para o 4G, e onde essa migração foi desigual?
+
 ### ▶ [Veja a demo interativa: dados-anatel.streamlit.app](https://dados-anatel.streamlit.app/)
 
 [![Áreas de 2G, 3G e 4G de 2009 a 2021: o 3G passa o 2G em ago/2014, o 4G passa o 3G em out/2017 e chega a 77,1% das linhas](img/trocas-de-rede.png)](https://dados-anatel.streamlit.app/)
@@ -47,6 +49,12 @@ Do 2G para o 3G, e do 3G para o 4G: análise da telefonia móvel com dados públ
 
 - Atualizar a série com os dados mais recentes da Anatel e incluir o 5G.
 - Cruzar com a população do IBGE para medir acesso por habitante em cada UF.
+
+## Como usei IA
+
+- **O que a IA gerou (Claude Code):** o código do app, a versão final dos gráficos do notebook e o rascunho deste README. Ela também apontou o erro de UF nos DDDs 47 e 49 (SC) e 61 (DF) e escreveu a correção.
+- **O que foi conferido e corrigido:** com execução assistida por IA, o notebook rodou do início ao fim e os números do texto foram comparados com o CSV. Daí saíram o ajuste da queda de linhas (o menor ano é 2020, não 2019) e o da UF desses DDDs. Nenhum número soma acessos de meses diferentes.
+- **O que é meu:** a pergunta da análise, a regra de tratar `acessos` como estoque na construção do app, a manchete, o que o app mostra e a escolha do *Storytelling with Data*.
 
 ## Como rodar
 
