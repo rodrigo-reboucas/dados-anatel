@@ -11,7 +11,18 @@ Análise da telefonia móvel por DDD com dados públicos da Anatel (fev/2009 a j
 
 **Recomendação:** para acompanhar o setor, olhe adesão a novas tecnologias, não volume total de linhas.
 
-![Participação de cada tecnologia no total de acessos](img/tecnologias.png)
+![Em 8 anos, o 4G saiu de 0% para 77% dos acessos](img/tecnologias.png)
+
+## Demo
+
+App em Streamlit: escolha uma UF (ou Brasil) e veja a participação de 2G, 3G e 4G mês a mês.
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Os números do topo comparam fotos de um único mês (jul/2021 contra fev/2009). Os meses nunca são somados, porque `acessos` é estoque.
 
 ## Perguntas
 
@@ -47,10 +58,10 @@ Análise da telefonia móvel por DDD com dados públicos da Anatel (fev/2009 a j
 ## Como rodar
 
 ```bash
-pip install pandas matplotlib seaborn jupyter
+pip install -r requirements.txt matplotlib seaborn jupyter
 jupyter notebook anatel-v3.ipynb
 ```
 
 Coloque o arquivo `br_anatel_telefonia_movel_ddd.csv` na mesma pasta do notebook.
 
-**Ferramentas:** Python, Pandas, Matplotlib, Seaborn.
+**Ferramentas:** Python, Pandas, Matplotlib, Seaborn, Streamlit, Altair.
