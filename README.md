@@ -54,7 +54,7 @@ Do 2G para o 3G, e do 3G para o 4G: análise da telefonia móvel com dados públ
 
 - **O que a IA gerou (Claude Code):** o código do app, a versão final dos gráficos do notebook e o rascunho deste README. Ela também apontou o erro de UF nos DDDs 47 e 49 (SC) e 61 (DF) e escreveu a correção.
 - **O que foi conferido e corrigido:** com execução assistida por IA, o notebook rodou do início ao fim e os números do texto foram comparados com o CSV. Daí saíram o ajuste da queda de linhas (o menor ano é 2020, não 2019) e o da UF desses DDDs. Nenhum número soma acessos de meses diferentes.
-- **O que é meu:** a pergunta da análise, a regra de tratar `acessos` como estoque na construção do app, a manchete, o que o app mostra e a escolha do *Storytelling with Data*.
+- **O que é meu:** a análise, com as perguntas, a leitura dos dados e as conclusões. Também são minhas a manchete, a definição do que o app mostra e a escolha do *Storytelling with Data*.
 
 ## Como rodar
 
