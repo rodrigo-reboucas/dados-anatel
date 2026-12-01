@@ -17,7 +17,11 @@ Análise da telefonia móvel por DDD com dados públicos da Anatel (fev/2009 a j
 
 **Acesse: [dados-anatel.streamlit.app](https://dados-anatel.streamlit.app/)**
 
-App em Streamlit: escolha uma UF (ou Brasil) e veja a participação de 2G, 3G e 4G mês a mês.
+App em Streamlit e Plotly com:
+
+- a evolução de 2G, 3G e 4G mês a mês, com os dois momentos em que a rede principal mudou;
+- o mapa do 4G por UF, com slider de fev/2009 a jul/2021;
+- a comparação de cada estado com o Brasil.
 
 Para rodar na sua máquina:
 
@@ -26,7 +30,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Os números do topo comparam fotos de um único mês (jul/2021 contra fev/2009). Os meses nunca são somados, porque `acessos` é estoque.
+Os números comparam fotos de um único mês (jul/2021 contra fev/2009). Os meses nunca são somados, porque `acessos` é estoque. O mapa usa um GeoJSON público do [click_that_hood](https://github.com/codeforgermany/click_that_hood) e precisa de internet.
 
 ## Perguntas
 
@@ -68,4 +72,4 @@ jupyter notebook anatel-v3.ipynb
 
 Coloque o arquivo `br_anatel_telefonia_movel_ddd.csv` na mesma pasta do notebook.
 
-**Ferramentas:** Python, Pandas, Matplotlib, Seaborn, Streamlit, Altair.
+**Ferramentas:** Python, Pandas, Matplotlib, Seaborn, Streamlit, Plotly.
