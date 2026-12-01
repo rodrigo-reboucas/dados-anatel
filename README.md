@@ -34,6 +34,8 @@ Análise da telefonia móvel por DDD com dados públicos da Anatel (fev/2009 a j
 
 ## Limitações
 
+- A base atribui os DDDs 47 e 49 (SC) ao PR a partir de jan/2019, e parte do DDD 61 (DF) a GO entre abr e out/2012. O notebook e o app corrigem a UF pelo DDD, que é estável na série. Cada DDD fica inteiro em uma UF, mesmo os que atendem municípios vizinhos de outro estado.
+- A categoria M2M existe só de jun/2012 a dez/2018. Em jan/2019 ela some da base e o 2G salta de 10,8% para 15,1%: parte desse salto é mudança de classificação.
 - A base termina em jul/2021: não inclui o 5G (lançado no Brasil em jul/2022) nem o desligamento do 2G/3G.
 - Sem dados de população ou de usuários únicos, não dá para medir linhas por habitante nem separar pessoas de chips.
 
