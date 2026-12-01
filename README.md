@@ -15,7 +15,11 @@ Análise da telefonia móvel por DDD com dados públicos da Anatel (fev/2009 a j
 
 ## Demo
 
+**Acesse: [dados-anatel.streamlit.app](https://dados-anatel.streamlit.app/)**
+
 App em Streamlit: escolha uma UF (ou Brasil) e veja a participação de 2G, 3G e 4G mês a mês.
+
+Para rodar na sua máquina:
 
 ```bash
 pip install -r requirements.txt
