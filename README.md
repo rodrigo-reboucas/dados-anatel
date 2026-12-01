@@ -1,62 +1,47 @@
-# Como o Brasil trocou o 2G pelo 4G?
+# Em 12 anos, o Brasil trocou de rede duas vezes
 
-Análise da telefonia móvel por DDD com dados públicos da Anatel (fev/2009 a jul/2021).
+Do 2G para o 3G, e do 3G para o 4G: análise da telefonia móvel com dados públicos da Anatel, de fev/2009 a jul/2021.
 
-## Resultado
+### ▶ [Veja a demo interativa: dados-anatel.streamlit.app](https://dados-anatel.streamlit.app/)
 
-- Em fev/2009, **98,8%** dos acessos móveis eram 2G. Em jul/2021, o **4G chegou a 77,1%** e o 2G caiu para 10,8%.
-- O número de linhas atingiu o pico de **284,2 milhões em mai/2015** e recuou: a média mensal caiu **18%** entre 2015 e 2019.
-- **SP concentra 29,4%** dos acessos; SP, MG e RJ somam 47,0% do país (jul/2021).
-- A adoção do 4G é parecida entre os estados (de 70,7% a 86,4%): a desigualdade está no volume de linhas, não na tecnologia.
+[![Áreas de 2G, 3G e 4G de 2009 a 2021: o 3G passa o 2G em ago/2014, o 4G passa o 3G em out/2017 e chega a 77,1% das linhas](img/trocas-de-rede.png)](https://dados-anatel.streamlit.app/)
 
-**Recomendação:** para acompanhar o setor, olhe adesão a novas tecnologias, não volume total de linhas.
+| | fev/2009 | jul/2021 |
+|---|---|---|
+| **4G** | 0% | **77,1%** |
+| **3G** | 1,2% | 12,2% |
+| **2G** | 98,8% | 10,8% |
 
-![Em 8 anos, o 4G saiu de 0% para 77% dos acessos](img/tecnologias.png)
+## O que os dados mostram
 
-## Demo
+**1. A rede principal mudou duas vezes.** O 3G passou o 2G em ago/2014. Três anos depois, em out/2017, o 4G passou o 3G.
 
-**Acesse: [dados-anatel.streamlit.app](https://dados-anatel.streamlit.app/)**
+**2. O total de linhas parou de crescer, mas a rede melhorou.** O pico foi de 284,2 milhões de linhas em mai/2015. A média mensal caiu 18% entre 2015 e 2020, enquanto o 4G avançava.
 
-App em Streamlit e Plotly com:
+**3. O 4G chegou ao país inteiro.** Em jul/2021, ia de 70,7% (SP) a 86,4% (RR). A desigualdade está no volume: SP, MG e RJ somam 47,0% das linhas.
 
-- a evolução de 2G, 3G e 4G mês a mês, com os dois momentos em que a rede principal mudou;
-- o mapa do 4G por UF, com slider de fev/2009 a jul/2021;
-- a comparação de cada estado com o Brasil.
+![Mapa animado do 4G por estado, de jul/2013 a jul/2021: todos os estados passam de quase zero para mais de 70%](img/mapa-4g.gif)
 
-Para rodar na sua máquina:
+**4. SP tem o maior volume e a menor fatia de 4G.** São 29,4% das linhas do país, mas 6,4 p.p. abaixo da média nacional de 4G. Uma hipótese, ainda não testada, é o peso de máquinas antigas em 2G, como maquininhas de cartão.
 
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+![Curva do 4G em SP abaixo da curva do Brasil: 70,7% contra 77,1% em jul/2021](img/estado-vs-brasil.png)
 
-Os números comparam fotos de um único mês (jul/2021 contra fev/2009). Os meses nunca são somados, porque `acessos` é estoque. O mapa usa um GeoJSON público do [click_that_hood](https://github.com/codeforgermany/click_that_hood) e precisa de internet.
+**Recomendação:** para acompanhar o setor, olhe a adesão a novas tecnologias, não o volume total de linhas.
 
-## Perguntas
+## Decisões de análise
 
-1. Como evoluiu o número total de linhas móveis?
-2. Quais estados concentram mais acessos?
-3. Quais tecnologias estão em declínio e quais dominam o mercado?
-4. Há desigualdade regional no acesso à telefonia móvel?
-
-## Dados
-
-- **Fonte:** Anatel, via Base dos Dados (`br_anatel_telefonia_movel_ddd`)
-- **Tamanho:** 55.043 registros mensais por UF, DDD, tecnologia e sinal
-- **Período:** fev/2009 a jul/2021
-
-## Caminho
-
-1. **Entendimento da base:** colunas, período e categorias.
-2. **Decisão importante:** `acessos` é estoque (linhas ativas no mês), não fluxo. Por isso não somo meses: comparo anos pela **média mensal** e momentos pelo **mesmo mês** (fev/2009, abr/2015, jul/2021). Somar os meses faria 2021, que só vai até julho, parecer cair pela metade.
-3. **Análises:** evolução do total, participação por UF, mix de tecnologias e participação do 4G em cada UF.
+| Decisão | Por quê |
+|---|---|
+| Nunca somar meses | `acessos` é estoque: conta as linhas ativas no mês. Comparo fotos de um único mês ou médias mensais. Somar faria 2021, que só vai até julho, parecer cair pela metade. |
+| Corrigir a UF pelo DDD | A base passa os DDDs 47 e 49 (SC) para o PR em jan/2019. Sem corrigir, SC "perderia" 44% das linhas desde 2009; com a correção, cresce 61%. O DDD 61 (DF) tem problema parecido em 2012. |
+| Mostrar o M2M (linhas entre máquinas) à parte | A categoria só existe de jun/2012 a dez/2018. Quando ela some, o 2G salta de 10,8% para 15,1%: parte do salto é mudança de classificação. |
+| Gráficos no estilo *Storytelling with Data* | Cinza para o contexto, azul para o ponto principal, conclusão no título e rótulo direto no lugar da legenda. |
 
 ## Limitações
 
-- A base atribui os DDDs 47 e 49 (SC) ao PR a partir de jan/2019, e parte do DDD 61 (DF) a GO entre abr e out/2012. O notebook e o app corrigem a UF pelo DDD, que é estável na série. Cada DDD fica inteiro em uma UF, mesmo os que atendem municípios vizinhos de outro estado.
-- A categoria M2M existe só de jun/2012 a dez/2018. Em jan/2019 ela some da base e o 2G salta de 10,8% para 15,1%: parte desse salto é mudança de classificação.
 - A base termina em jul/2021: não inclui o 5G (lançado no Brasil em jul/2022) nem o desligamento do 2G/3G.
 - Sem dados de população ou de usuários únicos, não dá para medir linhas por habitante nem separar pessoas de chips.
+- Cada DDD fica inteiro em uma UF, mesmo os que atendem municípios de um estado vizinho.
 
 ## Próximos passos
 
@@ -66,10 +51,15 @@ Os números comparam fotos de um único mês (jul/2021 contra fev/2009). Os mese
 ## Como rodar
 
 ```bash
-pip install -r requirements.txt matplotlib seaborn jupyter
+# App
+pip install -r requirements.txt
+streamlit run app.py
+
+# Notebook com a análise completa
+pip install matplotlib seaborn jupyter
 jupyter notebook anatel-v3.ipynb
 ```
 
-Coloque o arquivo `br_anatel_telefonia_movel_ddd.csv` na mesma pasta do notebook.
+**Dados:** Anatel, via Base dos Dados (`br_anatel_telefonia_movel_ddd`): 55.043 registros mensais por UF, DDD, tecnologia e sinal. O CSV está no repositório. O mapa usa um GeoJSON público do [click_that_hood](https://github.com/codeforgermany/click_that_hood) e precisa de internet.
 
-**Ferramentas:** Python, Pandas, Matplotlib, Seaborn, Streamlit, Plotly.
+**Ferramentas:** Python, Pandas, Plotly, Streamlit, Matplotlib, Seaborn.
